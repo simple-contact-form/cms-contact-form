@@ -1,5 +1,5 @@
 services:
-  # Contact Form CMS Service
+  # Contact Form CMS Service (runtime aplikasi php)
   cms-contact-form:
     build: .
     image: cms-contact-form:1.0.0
@@ -9,13 +9,13 @@ services:
       - API_CONTACT_FORM_BASE_URI=http://host.docker.internal:2080/contacts
       - SESSION_DRIVER=file
     volumes:
-      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini # mount konfigurasi php
     depends_on:
       - nginx-cms-contact-form
     networks:
       - contact-form-network-cms
 
-  # Nginx Web Server for Contact Form CMS
+  # Nginx Web Server for Contact Form CMS (running sebagai webserver aplikasi php)
   nginx-cms-contact-form:
     image: nginx:alpine
     container_name: nginx-cms-contact-form
@@ -23,7 +23,7 @@ services:
     ports:
       - "2081:80"
     volumes:
-      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf # mount konfigurasi nginx
     networks:
       - contact-form-network-cms
 
