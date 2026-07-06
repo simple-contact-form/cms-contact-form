@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'contacts_api' => [
+        'base_uri' => env('API_CONTACT_FORM_BASE_URI', 'http://api-contact-form:2080/contacts'),
+    ],
+
 ];
